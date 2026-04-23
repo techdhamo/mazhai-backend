@@ -1,0 +1,116 @@
+spring:
+  application:
+    name: api-gateway
+  
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://user-service:8081
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - CircuitBreaker=user-service-circuit
+            - Retry=3
+            - RequestRateLimiter=100
+        
+        - id: assignment-service
+          uri: http://assignment-service:8082
+          predicates:
+            - Path=/api/v1/assignments/**
+          filters:
+            - CircuitBreaker=assignment-service-circuit
+            - Retry=3
+            - RequestRateLimiter=200
+        
+        - id: wallet-service
+          uri: http://wallet-service:8083
+          predicates:
+            - Path=/api/v1/wallets/**
+          filters:
+            - CircuitBreaker=wallet-service-circuit
+            - Retry=3
+            - RequestRateLimiter=150
+        
+        - id: notification-service
+          uri: http://notification-service:8084
+          predicates:
+            - Path=/api/v1/notifications/**
+          filters:
+            - CircuitBreaker=notification-service-circuit
+            - Retry=3
+            - RequestRateLimiter=300
+      
+      # Circuit Breaker Configuration
+      circuitbreaker:
+        configs:
+          default:
+            failureRateThreshold: 50
+            waitDurationInOpenState: 5s
+            slidingWindowSize: 10
+            minimumNumberOfCalls: 5
+      
+      # Rate Limiter Configuration
+      ratelimiter:
+        configs:
+          default:
+            replenishRate: 100
+            burstCapacity: 200
+            requestedTokens: 1
+
+server:
+  port: ${API_GATEWAY_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,gateway
+  endpoint:
+    gateway:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web.reactive: DEBUG
+    reactor.netty: INFO
+
+# Resilience4j Configuration
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+    instances:
+      user-service-circuit:
+        baseConfig: default
+      assignment-service-circuit:
+        baseConfig: default
+      wallet-service-circuit:
+        baseConfig: default
+      notification-service-circuit:
+        baseConfig: default
+  
+  ratelimiter:
+    configs:
+      default:
+        limitForPeriod: 100
+        limitRefreshPeriod: 1s
+        timeoutDuration: 5s
+    instances:
+      user-service-rate-limiter:
+        baseConfig: default
+      assignment-service-rate-limiter:
+        baseConfig: default
+      wallet-service-rate-limiter:
+        baseConfig: default
+      notification-service-rate-limiter:
+        baseConfig: default

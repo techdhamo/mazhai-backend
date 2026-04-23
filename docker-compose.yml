@@ -1,0 +1,195 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: mazhai-postgres
+    environment:
+      POSTGRES_DB: mazhai
+      POSTGRES_USER: mazhai_user
+      POSTGRES_PASSWORD: mazhai_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - mazhai-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: mazhai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mazhai-network
+
+  # User Service
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: mazhai-user-service
+    ports:
+      - "8081:8081"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: mazhai_user
+      DB_PASSWORD: mazhai_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      USER_SERVICE_PORT: 8081
+      JWT_SECRET: d2bs1039bc5de9c88112984800158ce16a1468718c78e3653206dfc4f040
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - mazhai-network
+    restart: unless-stopped
+
+  # Assignment Service
+  assignment-service:
+    build:
+      context: ./assignment-service
+      dockerfile: Dockerfile
+    container_name: mazhai-assignment-service
+    ports:
+      - "8082:8082"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: mazhai_user
+      DB_PASSWORD: mazhai_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ASSIGNMENT_SERVICE_PORT: 8082
+      JWT_SECRET: d2bs1039bc5de9c88112984800158ce16a1468718c78e3653206dfc4f040
+    depends_on:
+      - postgres
+      - redis
+      - user-service
+    networks:
+      - mazhai-network
+    restart: unless-stopped
+
+  # Wallet Service
+  wallet-service:
+    build:
+      context: ./wallet-service
+      dockerfile: Dockerfile
+    container_name: mazhai-wallet-service
+    ports:
+      - "8083:8083"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: mazhai_user
+      DB_PASSWORD: mazhai_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      WALLET_SERVICE_PORT: 8083
+      JWT_SECRET: d2bs1039bc5de9c88112984800158ce16a1468718c78e3653206dfc4f040
+    depends_on:
+      - postgres
+      - redis
+      - user-service
+    networks:
+      - mazhai-network
+    restart: unless-stopped
+
+  # Notification Service
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: mazhai-notification-service
+    ports:
+      - "8084:8084"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: mazhai_user
+      DB_PASSWORD: mazhai_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      NOTIFICATION_SERVICE_PORT: 8084
+      SMTP_USERNAME: <SMTP_USERNAME>
+      SMTP_PASSWORD: <REDACTED_SMTP_PASSWORD>
+      JWT_SECRET: d2bs1039bc5de9c88112984800158ce16a1468718c78e3653206dfc4f040
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - mazhai-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: mazhai-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      USER_SERVICE_URL: http://user-service:8081
+      ASSIGNMENT_SERVICE_URL: http://assignment-service:8082
+      WALLET_SERVICE_URL: http://wallet-service:8083
+      NOTIFICATION_SERVICE_URL: http://notification-service:8084
+      API_GATEWAY_PORT: 8080
+      JWT_SECRET: d2bs1039bc5de9c88112984800158ce16a1468718c78e3653206dfc4f040
+    depends_on:
+      - user-service
+      - assignment-service
+      - wallet-service
+      - notification-service
+    networks:
+      - mazhai-network
+    restart: unless-stopped
+
+  # Prometheus Monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: mazhai-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+    networks:
+      - mazhai-network
+
+  # Grafana Dashboard
+  grafana:
+    image: grafana/grafana:latest
+    container_name: mazhai-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - mazhai-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  mazhai-network:
+    driver: bridge

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processed - Mazhai</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #deff9a;
+            background: linear-gradient(135deg, #deff9a, #a8ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .payment-icon {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+        .amount-display {
+            font-size: 36px;
+            font-weight: bold;
+            color: #deff9a;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .transaction-type {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        .earn {
+            background: #d4edda;
+            color: #155724;
+        }
+        .spend {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .assignment-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #deff9a;
+        }
+        .action-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .primary-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #deff9a, #a8ff00);
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        .primary-button:hover {
+            transform: translateY(-2px);
+        }
+        .secondary-button {
+            display: inline-block;
+            background: transparent;
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border: 2px solid #deff9a;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.2s;
+        }
+        .secondary-button:hover {
+            background: #deff9a;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Mazhai</div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="payment-icon">💰</div>
+            <h1>Payment Processed Successfully!</h1>
+            <p>Your transaction has been completed and your wallet has been updated.</p>
+        </div>
+
+        <div class="amount-display" th:text="'$' + ${amount}">$0.00</div>
+        
+        <div style="text-align: center;">
+            <span th:class="${transactionType == 'earn' ? 'transaction-type earn' : 'transaction-type spend'}" 
+                  th:text="${#strings.toUpperCase(transactionType)}">TRANSACTION</span>
+        </div>
+
+        <div class="assignment-info" th:if="${assignmentTitle}">
+            <div class="info-title">📋 Assignment</div>
+            <div th:text="${assignmentTitle}">Assignment Title</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number" th:if="${transactionType == 'earn'}">+<span th:text="${amount}">0</span></div>
+                <div class="stat-number" th:if="${transactionType == 'spend'}">-<span th:text="${amount}">0</span></div>
+                <div class="stat-label">Transaction Amount</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" th:text="${#temporals.format(#temporals.createNow(), 'MMM dd, yyyy')}">Today</div>
+                <div class="stat-label">Transaction Date</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a th:href="${frontendUrl}/wallet" class="primary-button">View Wallet</a>
+            <a th:href="${frontendUrl}/transactions" class="secondary-button">Transaction History</a>
+        </div>
+
+        <div th:if="${transactionType == 'earn'}">
+            <div style="background: #d4edda; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #155724; margin-top: 0;">🎉 Congratulations!</h3>
+                <p style="color: #155724;">You've earned coins for your hard work! Keep providing excellent service to build your reputation and earn more.</p>
+            </div>
+        </div>
+
+        <div th:if="${transactionType == 'spend'}">
+            <div style="background: #e2e3e5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #383d41; margin-top: 0;">💡 Investment in Learning</h3>
+                <p style="color: #383d41;">Your payment has been processed successfully. Get ready to receive expert help with your assignment!</p>
+            </div>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>📊 What's Next?</h3>
+            <ul th:if="${transactionType == 'earn'}">
+                <li><strong>Track your earnings</strong> - Monitor your growing income</li>
+                <li><strong>Build your profile</strong> - Add completed assignments to showcase expertise</li>
+                <li><strong>Get more clients</strong> - High ratings lead to more opportunities</li>
+                <li><strong>Withdraw earnings</strong> - Convert coins to real rewards (coming soon)</li>
+            </ul>
+            <ul th:if="${transactionType == 'spend'}">
+                <li><strong>Connect with your tutor</strong> - Start communicating about your assignment</li>
+                <li><strong>Track progress</strong> - Monitor assignment completion status</li>
+                <li><strong>Provide feedback</strong> - Rate your tutor after completion</li>
+                <li><strong>Post more assignments</strong> - Continue your learning journey</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>You received this email because you have an active Mazhai account.</p>
+            <p>© 2024 Mazhai. All rights reserved.</p>
+            <p>
+                <a th:href="${frontendUrl}/settings" style="color: #666;">Email Preferences</a> | 
+                <a th:href="${frontendUrl}/privacy" style="color: #666;">Privacy Policy</a> | 
+                <a th:href="${frontendUrl}/terms" style="color: #666;">Terms of Service</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

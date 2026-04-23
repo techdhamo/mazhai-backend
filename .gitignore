@@ -1,0 +1,42 @@
+# Build outputs
+target/
+build/
+out/
+bin/
+dist/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Maven
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# GraalVM native-image output
+*.so
+*-native
+native-image-config/
+
+# Node (in case of front-end bits)
+node_modules/

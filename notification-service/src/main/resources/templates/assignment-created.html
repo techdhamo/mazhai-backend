@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Created - Mazhai</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #deff9a;
+            background: linear-gradient(135deg, #deff9a, #a8ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .notification-icon {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+        .assignment-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #deff9a;
+        }
+        .action-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .primary-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #deff9a, #a8ff00);
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        .primary-button:hover {
+            transform: translateY(-2px);
+        }
+        .secondary-button {
+            display: inline-block;
+            background: transparent;
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border: 2px solid #deff9a;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.2s;
+        }
+        .secondary-button:hover {
+            background: #deff9a;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 14px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #deff9a;
+            color: #000;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Mazhai</div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="notification-icon">📋</div>
+            <h1>New Assignment Posted!</h1>
+            <p>A new assignment has been posted that matches your expertise.</p>
+        </div>
+
+        <div class="assignment-title">
+            <div th:text="${assignmentTitle}">Assignment Title</div>
+            <div class="badge">NEW</div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-title">🎯 Why This Assignment?</div>
+            <ul>
+                <li>Matches your skills and experience</li>
+                <li>Competitive compensation offered</li>
+                <li>Opportunity to showcase your expertise</li>
+                <li>Build your reputation on Mazhai</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <div class="info-title">💡 Next Steps</div>
+            <ol>
+                <li><strong>Review the assignment details</strong> - Check requirements and deadline</li>
+                <li><strong>Prepare your proposal</strong> - Highlight your relevant experience</li>
+                <li><strong>Submit your application</strong> - Show why you're the perfect fit</li>
+                <li><strong>Get assigned</strong> - Start helping and earning!</li>
+            </ol>
+        </div>
+
+        <div class="action-buttons">
+            <a th:href="${frontendUrl}/assignments/${assignmentId}" class="primary-button">View Assignment</a>
+            <a th:href="${frontendUrl}/assignments" class="secondary-button">Browse All Assignments</a>
+        </div>
+
+        <div class="info-section">
+            <div class="info-title">⏰ Quick Response Recommended</div>
+            <p>Popular assignments get multiple applications quickly. Apply now to increase your chances of getting selected!</p>
+        </div>
+
+        <div class="footer">
+            <p>You received this email because you're a registered tutor on Mazhai.</p>
+            <p>© 2024 Mazhai. All rights reserved.</p>
+            <p>
+                <a th:href="${frontendUrl}/settings" style="color: #666;">Email Preferences</a> | 
+                <a th:href="${frontendUrl}/privacy" style="color: #666;">Privacy Policy</a> | 
+                <a th:href="${frontendUrl}/terms" style="color: #666;">Terms of Service</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

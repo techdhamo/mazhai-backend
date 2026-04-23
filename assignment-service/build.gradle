@@ -1,0 +1,12 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    // Additional assignment-service specific dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-json'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.security:spring-security-test'
+}

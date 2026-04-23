@@ -1,0 +1,1279 @@
+{
+	"info": {
+		"_postman_id": "mazhai-backend-collection",
+		"name": "Mazhai Backend API",
+		"description": "Complete API collection for testing Mazhai Backend microservices with Virtual Threads and GraalVM. This collection covers all endpoints for User Service, Assignment Service, Wallet Service, and Notification Service.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "mazhai-exporter"
+	},
+	"item": [
+		{
+			"name": "🏥 Health Checks",
+			"item": [
+				{
+					"name": "API Gateway Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/actuator/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["actuator", "health"]
+						},
+						"description": "Check if API Gateway is healthy and running"
+					},
+					"response": []
+				},
+				{
+					"name": "User Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/actuator/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["actuator", "health"]
+						},
+						"description": "Check if User Service is healthy and running"
+					},
+					"response": []
+				},
+				{
+					"name": "Assignment Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/actuator/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["actuator", "health"]
+						},
+						"description": "Check if Assignment Service is healthy and running"
+					},
+					"response": []
+				},
+				{
+					"name": "Wallet Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/actuator/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8083",
+							"path": ["actuator", "health"]
+						},
+						"description": "Check if Wallet Service is healthy and running"
+					},
+					"response": []
+				},
+				{
+					"name": "Notification Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/actuator/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["actuator", "health"]
+						},
+						"description": "Check if Notification Service is healthy and running"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check endpoints for all microservices"
+		},
+		{
+			"name": "👤 User Service",
+			"item": [
+				{
+					"name": "Create User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Store user ID for subsequent requests",
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('user_id', response.id);",
+									"    pm.collectionVariables.set('user_email', response.email);",
+									"    pm.collectionVariables.set('user_name', response.name);",
+									"    console.log('User created with ID:', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Alex Chen\",\n    \"email\": \"alex.{{timestamp}}@learnhub.dev\",\n    \"currentView\": \"LEARNER\",\n    \"education\": \"B.S. Computer Science from Stanford University\",\n    \"experience\": \"5+ years of full-stack development experience with React Native, TypeScript, and Node.js. Worked on several enterprise applications and mobile apps.\",\n    \"bio\": \"Passionate about learning and teaching React Native development. Love helping others solve complex problems and build amazing mobile applications.\",\n    \"location\": \"San Francisco, CA\",\n    \"languages\": \"[\\\"English\\\", \\\"Spanish\\\", \\\"Mandarin\\\"]\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users"]
+						},
+						"description": "Create a new user with profile information"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/{{user_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "{{user_id}}"]
+						},
+						"description": "Get user details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by Email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/email/{{user_email}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "email", "{{user_email}}"]
+						},
+						"description": "Get user details by email address"
+					},
+					"response": []
+				},
+				{
+					"name": "Switch Role to Tutor",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"newCurrentView\": \"TUTOR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/{{user_id}}/role",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "{{user_id}}", "role"]
+						},
+						"description": "Switch user role from LEARNER to TUTOR"
+					},
+					"response": []
+				},
+				{
+					"name": "Switch Role to Learner",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"newCurrentView\": \"LEARNER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/{{user_id}}/role",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "{{user_id}}", "role"]
+						},
+						"description": "Switch user role from TUTOR to LEARNER"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users"]
+						},
+						"description": "Get all users in the system"
+					},
+					"response": []
+				},
+				{
+					"name": "Check Email Exists",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/exists/{{user_email}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "exists", "{{user_email}}"]
+						},
+						"description": "Check if an email address is already registered"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/{{user_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "{{user_id}}"]
+						},
+						"description": "Delete a user (use with caution in testing)"
+					},
+					"response": []
+				}
+			],
+			"description": "User management endpoints including CRUD operations and role switching"
+		},
+		{
+			"name": "📋 Assignment Service",
+			"item": [
+				{
+					"name": "Create Assignment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Store assignment ID for subsequent requests",
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('assignment_id', response.id);",
+									"    pm.collectionVariables.set('assignment_title', response.title);",
+									"    console.log('Assignment created with ID:', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"React Native Navigation Help\",\n    \"description\": \"I need help implementing complex navigation patterns in React Native with TypeScript. The app has multiple nested navigators and I'm experiencing issues with state management and navigation stack management. Looking for someone with deep React Native experience.\",\n    \"deadline\": \"2024-12-31T23:59:59Z\",\n    \"requiredSkills\": \"[\\\"React Native\\\", \\\"TypeScript\\\", \\\"Navigation\\\", \\\"State Management\\\"]\",\n    \"budget\": 75,\n    \"postedBy\": \"{{user_id}}\",\n    \"complexity\": \"MEDIUM\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments"]
+						},
+						"description": "Create a new assignment with detailed requirements"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignment by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "{{assignment_id}}"]
+						},
+						"description": "Get assignment details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Assignments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments?status=POSTED&page=0&size=20",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments"],
+							"query": [
+								{
+									"key": "status",
+									"value": "POSTED"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get all assignments with pagination and filtering"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignments by User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/user/{{user_id}}?status=POSTED",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "user", "{{user_id}}"],
+							"query": [
+								{
+									"key": "status",
+									"value": "POSTED"
+								}
+							]
+						},
+						"description": "Get assignments posted by a specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Assignment Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"newStatus\": \"POSTED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/status",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "{{assignment_id}}", "status"]
+						},
+						"description": "Update assignment status (DRAFT, POSTED, ASSIGNED, COMPLETED, etc.)"
+					},
+					"response": []
+				},
+				{
+					"name": "Apply to Assignment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/apply?tutorId={{user_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "{{assignment_id}}", "apply"],
+							"query": [
+								{
+									"key": "tutorId",
+									"value": "{{user_id}}"
+								}
+							]
+						},
+						"description": "Apply to an assignment as a tutor"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign to Tutor",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/assign?tutorId={{user_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "{{assignment_id}}", "assign"],
+							"query": [
+								{
+									"key": "tutorId",
+									"value": "{{user_id}}"
+								}
+							]
+						},
+						"description": "Assign an assignment to a specific tutor"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Assignment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments", "{{assignment_id}}"]
+						},
+						"description": "Delete an assignment (use with caution in testing)"
+					},
+					"response": []
+				}
+			],
+			"description": "Assignment management endpoints including CRUD operations and application workflow"
+		},
+		{
+			"name": "💰 Wallet Service",
+			"item": [
+				{
+					"name": "Get User Wallet",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}"]
+						},
+						"description": "Get wallet information for a specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Add Coins to Wallet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 100,\n    \"description\": \"Initial bonus for new user\",\n    \"type\": \"BONUS\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}/add",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}", "add"]
+						},
+						"description": "Add coins to user wallet (bonus, earnings, refund)"
+					},
+					"response": []
+				},
+				{
+					"name": "Spend Coins from Wallet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 75,\n    \"description\": \"Payment for assignment: {{assignment_title}}\",\n    \"type\": \"ASSIGNMENT_PAYMENT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}/spend",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}", "spend"]
+						},
+						"description": "Spend coins from user wallet (assignment payment, service fee)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wallet Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}/transactions?page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}", "transactions"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get transaction history for a user wallet"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wallet Balance",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}/balance",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}", "balance"]
+						},
+						"description": "Get current wallet balance for a user"
+					},
+					"response": []
+				}
+			],
+			"description": "Wallet and transaction management endpoints"
+		},
+		{
+			"name": "🔔 Notification Service",
+			"item": [
+				{
+					"name": "Get User Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/notifications/user/{{user_id}}?page=0&size=20",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "notifications", "user", "{{user_id}}"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get notifications for a specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Mark Notification as Read",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/notifications/{{notification_id}}/read",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "notifications", "{{notification_id}}", "read"]
+						},
+						"description": "Mark a notification as read"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Test Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"{{user_id}}\",\n    \"title\": \"Test Notification\",\n    \"message\": \"This is a test notification from the Mazhai Backend API\",\n    \"type\": \"INFO\",\n    \"data\": {\"source\": \"postman_test\"}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/notifications/send",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "notifications", "send"]
+						},
+						"description": "Send a test notification to a user"
+					},
+					"response": []
+				}
+			],
+			"description": "Notification management and real-time messaging endpoints"
+		},
+		{
+			"name": "📊 Metrics & Monitoring",
+			"item": [
+				{
+					"name": "Get Gateway Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/actuator/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["actuator", "metrics"]
+						},
+						"description": "Get application metrics from API Gateway"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/actuator/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["actuator", "metrics"]
+						},
+						"description": "Get application metrics from User Service"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignment Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/actuator/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["actuator", "metrics"]
+						},
+						"description": "Get application metrics from Assignment Service"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wallet Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/actuator/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8083",
+							"path": ["actuator", "metrics"]
+						},
+						"description": "Get application metrics from Wallet Service"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notification Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/actuator/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["actuator", "metrics"]
+						},
+						"description": "Get application metrics from Notification Service"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prometheus Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/actuator/prometheus",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["actuator", "prometheus"]
+						},
+						"description": "Get Prometheus-formatted metrics from API Gateway"
+					},
+					"response": []
+				}
+			],
+			"description": "Application metrics and monitoring endpoints"
+		},
+		{
+			"name": "🧪 Test Scenarios",
+			"item": [
+				{
+					"name": "Complete User Journey",
+					"item": [
+						{
+							"name": "1. Create Learner User",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Sarah Johnson\",\n    \"email\": \"sarah.johnson.{{timestamp}}@learnhub.dev\",\n    \"currentView\": \"LEARNER\",\n    \"education\": \"M.S. Computer Science from MIT\",\n    \"experience\": \"3 years of experience in mobile app development, looking to learn advanced React Native patterns.\",\n    \"bio\": \"Computer science graduate passionate about mobile development and user experience design.\",\n    \"location\": \"Boston, MA\",\n    \"languages\": \"[\\\"English\\\", \\\"French\\\"]\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/users",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "users"]
+								},
+								"description": "Create a new learner user"
+							},
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Store learner user ID",
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('learner_id', response.id);",
+											"    pm.collectionVariables.set('learner_email', response.email);",
+											"    console.log('Learner created with ID:', response.id);",
+											"}"
+										]
+									}
+								}
+							]
+						},
+						{
+							"name": "2. Add Initial Coins to Learner Wallet",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 200,\n    \"description\": \"Welcome bonus for new learner\",\n    \"type\": \"WELCOME_BONUS\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/wallets/user/{{learner_id}}/add",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "wallets", "user", "{{learner_id}}", "add"]
+								},
+								"description": "Add welcome bonus coins to learner's wallet"
+							}
+						},
+						{
+							"name": "3. Create Assignment as Learner",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Advanced State Management in React Native\",\n    \"description\": \"I'm building a complex React Native app with multiple screens and need help implementing advanced state management patterns. The app needs to handle offline data sync, real-time updates, and complex user interactions. Looking for an expert in React Native state management solutions.\",\n    \"deadline\": \"2024-12-25T23:59:59Z\",\n    \"requiredSkills\": \"[\\\"React Native\\\", \\\"Redux\\\", \\\"Zustand\\\", \\\"Offline Storage\\\", \\\"Real-time Sync\\\"]\",\n    \"budget\": 120,\n    \"postedBy\": \"{{learner_id}}\",\n    \"complexity\": \"HIGH\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/assignments",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "assignments"]
+								},
+								"description": "Create a high-complexity assignment as learner"
+							},
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Store assignment ID",
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('assignment_id', response.id);",
+											"    console.log('Assignment created with ID:', response.id);",
+											"}"
+										]
+									}
+								}
+							]
+						},
+						{
+							"name": "4. Create Tutor User",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Michael Chen\",\n    \"email\": \"michael.chen.{{timestamp}}@learnhub.dev\",\n    \"currentView\": \"TUTOR\",\n    \"education\": \"Ph.D. in Computer Science from Stanford\",\n    \"experience\": \"10+ years of experience in React Native development, worked with Fortune 500 companies and startups. Expert in state management, performance optimization, and architecture design.\",\n    \"bio\": \"Experienced React Native tutor passionate about teaching advanced concepts and best practices.\",\n    \"location\": \"San Francisco, CA\",\n    \"languages\": \"[\\\"English\\\", \\\"Mandarin\\\", \\\"Spanish\\\"]\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/users",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "users"]
+								},
+								"description": "Create a new tutor user"
+							},
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Store tutor user ID",
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('tutor_id', response.id);",
+											"    pm.collectionVariables.set('tutor_email', response.email);",
+											"    console.log('Tutor created with ID:', response.id);",
+											"}"
+										]
+									}
+								}
+							]
+						},
+						{
+							"name": "5. Tutor Applies to Assignment",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/apply?tutorId={{tutor_id}}",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "assignments", "{{assignment_id}}", "apply"],
+									"query": [
+										{
+											"key": "tutorId",
+											"value": "{{tutor_id}}"
+										}
+									]
+								},
+								"description": "Tutor applies to the assignment"
+							}
+						},
+						{
+							"name": "6. Learner Assigns to Tutor",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/assign?tutorId={{tutor_id}}",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "assignments", "{{assignment_id}}", "assign"],
+									"query": [
+										{
+											"key": "tutorId",
+											"value": "{{tutor_id}}"
+										}
+									]
+								},
+								"description": "Learner assigns the assignment to the tutor"
+							}
+						},
+						{
+							"name": "7. Complete Assignment",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"newStatus\": \"COMPLETED\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/assignments/{{assignment_id}}/status",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "assignments", "{{assignment_id}}", "status"]
+								},
+								"description": "Mark assignment as completed"
+							}
+						},
+						{
+							"name": "8. Pay Tutor",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 120,\n    \"description\": \"Payment for completed assignment: Advanced State Management in React Native\",\n    \"type\": \"ASSIGNMENT_PAYMENT\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/wallets/user/{{learner_id}}/spend",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "wallets", "user", "{{learner_id}}", "spend"]
+								},
+								"description": "Learner pays tutor for completed assignment"
+							}
+						},
+						{
+							"name": "9. Add Earnings to Tutor Wallet",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 108,\n    \"description\": \"Earnings from completed assignment: Advanced State Management in React Native (after 10% platform fee)\",\n    \"type\": \"ASSIGNMENT_EARNINGS\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/wallets/user/{{tutor_id}}/add",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "wallets", "user", "{{tutor_id}}", "add"]
+								},
+								"description": "Add earnings to tutor's wallet (after platform fee)"
+							}
+						}
+					],
+					"description": "Complete end-to-end user journey from learner posting assignment to tutor getting paid"
+				},
+				{
+					"name": "Load Testing Scenario",
+					"item": [
+						{
+							"name": "Create 100 Users Concurrently",
+							"request": {
+								"method": "POST",
+															"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Load Test User {{randomInteger}}\",\n    \"email\": \"loadtest.user.{{randomInteger}}.{{timestamp}}@learnhub.dev\",\n    \"currentView\": \"LEARNER\",\n    \"education\": \"Load testing education\",\n    \"experience\": \"Load testing experience\",\n    \"bio\": \"Load testing bio\",\n    \"location\": \"Load Test City\",\n    \"languages\": \"[\\\"English\\\"]\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/users",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "users"]
+								},
+								"description": "Create multiple users for load testing"
+							}
+						},
+						{
+							"name": "Create 50 Assignments Concurrently",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Load Test Assignment {{randomInteger}}\",\n    \"description\": \"Load testing assignment description for performance testing\",\n    \"deadline\": \"2024-12-31T23:59:59Z\",\n    \"requiredSkills\": \"[\\\"React Native\\\", \\\"TypeScript\\\"]\",\n    \"budget\": 50,\n    \"postedBy\": \"{{user_id}}\",\n    \"complexity\": \"MEDIUM\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/v1/assignments",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "8080",
+									"path": ["api", "v1", "assignments"]
+								},
+								"description": "Create multiple assignments for load testing"
+							}
+						}
+					],
+					"description": "Load testing scenarios to test system performance under load"
+				}
+			],
+			"description": "Pre-defined test scenarios for comprehensive API testing"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Generate timestamp for unique test data",
+					"pm.collectionVariables.set('timestamp', Date.now());",
+					"pm.collectionVariables.set('randomInteger', Math.floor(Math.random() * 10000));",
+					"",
+					"// Auto-generate unique email if not set",
+					"if (!pm.collectionVariables.get('user_email')) {",
+					"    pm.collectionVariables.set('user_email', `test.user.${pm.collectionVariables.get('timestamp')}@learnhub.dev`);",
+					"}",
+					"",
+					"// Log request details",
+					"console.log(`[${new Date().toISOString()}] ${pm.info.requestName || pm.info.requestId}`);",
+					"console.log(`Method: ${pm.info.requestMethod}`);",
+					"console.log(`URL: ${pm.info.requestUrl}`);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Log response details",
+					"console.log(`[${new Date().toISOString()}] Response: ${pm.response.code} ${pm.response.reason}`);",
+					"console.log(`Response time: ${pm.response.responseTime}ms`);",
+					"",
+					"// Performance assertions",
+					"pm.test('Response time should be less than 500ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(500);",
+					"});",
+					"",
+					"pm.test('Response should have valid JSON', function () {",
+					"    try {",
+					"        const responseJson = pm.response.json();",
+					"        pm.expect(responseJson).to.be.an('object');",
+					"    } catch (e) {",
+					"        pm.expect.fail('Response is not valid JSON: ' + e.message);",
+					"    }",
+					"});",
+					"",
+					"// Log performance metrics",
+					"if (pm.response.responseTime > 100) {",
+					"    console.warn(`⚠️  Slow response detected: ${pm.response.responseTime}ms`);",
+					"}",
+					"",
+					"if (pm.response.responseTime > 300) {",
+					"    console.error(`🐌 Very slow response: ${pm.response.responseTime}ms`);",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "user_id",
+			"value": ""
+		},
+		{
+			"key": "user_email",
+			"value": ""
+		},
+		{
+			"key": "user_name",
+			"value": ""
+		},
+		{
+			"key": "assignment_id",
+			"value": ""
+		},
+		{
+			"key": "assignment_title",
+			"value": ""
+		},
+		{
+			"key": "notification_id",
+			"value": ""
+		},
+		{
+			"key": "learner_id",
+			"value": ""
+		},
+		{
+			"key": "learner_email",
+			"value": ""
+		},
+		{
+			"key": "tutor_id",
+			"value": ""
+		},
+		{
+			"key": "tutor_email",
+			"value": ""
+		},
+		{
+			"key": "timestamp",
+			"value": ""
+		},
+		{
+			"key": "randomInteger",
+			"value": ""
+		}
+	]
+}

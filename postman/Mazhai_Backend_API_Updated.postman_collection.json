@@ -1,0 +1,577 @@
+{
+	"info": {
+		"_postman_id": "mazhai-backend-collection-updated",
+		"name": "Mazhai Backend API - With Email Notifications",
+		"description": "Complete API collection for testing Mazhai Backend microservices with Virtual Threads, GraalVM, and Email Notifications. This collection covers all endpoints including the new Email Service features.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "mazhai-exporter-updated"
+	},
+	"item": [
+		{
+			"name": "🔔 Email Notification Service",
+			"item": [
+				{
+					"name": "Test Email Configuration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/test-configuration",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "test-configuration"]
+						},
+						"description": "Test if SMTP email configuration is working"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Test Email",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/test-email?to=your-email@example.com",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "test-email"],
+							"query": [
+								{
+									"key": "to",
+									"value": "your-email@example.com",
+									"description": "Replace with your email address"
+								}
+							]
+						},
+						"description": "Send a test email to verify SMTP configuration"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Welcome Email",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/welcome?to=your-email@example.com&userName=Alex%20Chen&userId=123e4567-e89b-12d3-a456-426614174000",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "welcome"],
+							"query": [
+								{
+									"key": "to",
+									"value": "your-email@example.com",
+									"description": "Recipient email"
+								},
+								{
+									"key": "userName",
+									"value": "Alex Chen",
+									"description": "User's name"
+								},
+								{
+									"key": "userId",
+									"value": "123e4567-e89b-12d3-a456-426614174000",
+									"description": "User ID"
+								}
+							]
+						},
+						"description": "Send welcome email to new user"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Assignment Created Notification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/assignment-created?to=your-email@example.com&assignmentTitle=React%20Native%20Help&assignmentId=456e7890-e89b-12d3-a456-426614174001",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "assignment-created"],
+							"query": [
+								{
+									"key": "to",
+									"value": "your-email@example.com",
+									"description": "Tutor email"
+								},
+								{
+									"key": "assignmentTitle",
+									"value": "React Native Help",
+									"description": "Assignment title"
+								},
+								{
+									"key": "assignmentId",
+									"value": "456e7890-e89b-12d3-a456-426614174001",
+									"description": "Assignment ID"
+								}
+							]
+						},
+						"description": "Send notification when new assignment is created"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Payment Processed Notification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/payment-processed?to=your-email@example.com&amount=75&transactionType=earn&assignmentTitle=React%20Native%20Help",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "payment-processed"],
+							"query": [
+								{
+									"key": "to",
+									"value": "your-email@example.com",
+									"description": "Recipient email"
+								},
+								{
+									"key": "amount",
+									"value": "75",
+									"description": "Transaction amount"
+								},
+								{
+									"key": "transactionType",
+									"value": "earn",
+									"description": "earn or spend"
+								},
+								{
+									"key": "assignmentTitle",
+									"value": "React Native Help",
+									"description": "Related assignment title"
+								}
+							]
+						},
+						"description": "Send payment processed notification (earnings or spending)"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Role Switched Notification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/role-switched?to=your-email@example.com&newRole=TUTOR&userName=Alex%20Chen",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "role-switched"],
+							"query": [
+								{
+									"key": "to",
+									"value": "your-email@example.com",
+									"description": "User email"
+								},
+								{
+									"key": "newRole",
+									"value": "TUTOR",
+									"description": "New role (LEARNER or TUTOR)"
+								},
+								{
+									"key": "userName",
+									"value": "Alex Chen",
+									"description": "User name"
+								}
+							]
+						},
+						"description": "Send notification when user switches role"
+					},
+					"response": []
+				},
+				{
+					"name": "Send Bulk Emails (Load Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    \"test1@example.com\",\n    \"test2@example.com\",\n    \"test3@example.com\",\n    \"test4@example.com\",\n    \"test5@example.com\"\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/bulk-send?subject=Bulk%20Test%20Email&templateName=test",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "bulk-send"],
+							"query": [
+								{
+									"key": "subject",
+									"value": "Bulk Test Email",
+									"description": "Email subject"
+								},
+								{
+									"key": "templateName",
+									"value": "test",
+									"description": "Template name"
+								}
+							]
+						},
+						"description": "Send bulk emails for load testing (uses virtual threads)"
+					},
+					"response": []
+				},
+				{
+					"name": "Email Service Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/v1/notifications/health/email",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "v1", "notifications", "health", "email"]
+						},
+						"description": "Check email service health including SMTP configuration"
+					},
+					"response": []
+				}
+			],
+			"description": "Email notification service endpoints with SMTP integration"
+		},
+		{
+			"name": "🧪 Complete Email Workflow Test",
+			"item": [
+				{
+					"name": "1. Create User → Send Welcome Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sarah Johnson\",\n    \"email\": \"sarah.johnson.{{timestamp}}@learnhub.dev\",\n    \"currentView\": \"LEARNER\",\n    \"education\": \"M.S. Computer Science from MIT\",\n    \"experience\": \"3 years of experience in mobile app development, looking to learn advanced React Native patterns.\",\n    \"bio\": \"Computer science graduate passionate about mobile development and user experience design.\",\n    \"location\": \"Boston, MA\",\n    \"languages\": \"[\\\"English\\\", \\\"French\\\"]\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users"]
+						},
+						"description": "Create user and trigger welcome email",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Store user data and send welcome email",
+										"if (pm.response.code === 200) {",
+										"    const response = pm.response.json();",
+										"    pm.collectionVariables.set('user_id', response.id);",
+										"    pm.collectionVariables.set('user_email', response.email);",
+										"    pm.collectionVariables.set('user_name', response.name);",
+										"    ",
+										"    // Send welcome email",
+										"    pm.sendRequest({",
+										"        url: 'http://localhost:8084/api/v1/notifications/welcome',",
+										"        method: 'POST',",
+										"        header: [],",
+										"        body: {",
+										"            mode: 'urlencoded',",
+										"            urlencoded: [",
+										"                {key: 'to', value: response.email},",
+										"                {key: 'userName', value: response.name},",
+										"                {key: 'userId', value: response.id}",
+										"            ]",
+										"        }",
+										"    });",
+										"}"
+									]
+								}
+							}
+						]
+					},
+					"response": []
+				},
+				{
+					"name": "2. Switch Role → Send Role Switch Email",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"newCurrentView\": \"TUTOR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/{{user_id}}/role",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "users", "{{user_id}}", "role"]
+						},
+						"description": "Switch user role and send notification",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Send role switched email",
+										"if (pm.response.code === 200) {",
+										"    pm.sendRequest({",
+										"        url: 'http://localhost:8084/api/v1/notifications/role-switched',",
+										"        method: 'POST',",
+										"        header: [],",
+										"        body: {",
+										"            mode: 'urlencoded',",
+										"            urlencoded: [",
+										"                {key: 'to', value: pm.collectionVariables.get('user_email')},",
+										"                {key: 'newRole', value: 'TUTOR'},",
+										"                {key: 'userName', value: pm.collectionVariables.get('user_name')},",
+										"            ]",
+										"        }",
+										"    });",
+										"}"
+									]
+								}
+							}
+						]
+					},
+					"response": []
+				},
+				{
+					"name": "3. Create Assignment → Send Assignment Created Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Advanced React Native State Management\",\n    \"description\": \"Need help implementing complex state management patterns in React Native with TypeScript and Redux.\",\n    \"deadline\": \"2024-12-31T23:59:59Z\",\n    \"requiredSkills\": \"[\\\"React Native\\\", \\\"TypeScript\\\", \\\"Redux\\\", \\\"State Management\\\"]\",\n    \"budget\": 120,\n    \"postedBy\": \"{{user_id}}\",\n    \"complexity\": \"HIGH\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/assignments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "assignments"]
+						},
+						"description": "Create assignment and send notification",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Store assignment and send notification",
+										"if (pm.response.code === 200) {",
+										"    const response = pm.response.json();",
+										"    pm.collectionVariables.set('assignment_id', response.id);",
+										"    pm.collectionVariables.set('assignment_title', response.title);",
+										"    ",
+										"    // Send assignment created email",
+										"    pm.sendRequest({",
+										"        url: 'http://localhost:8084/api/v1/notifications/assignment-created',",
+										"        method: 'POST',",
+										"        header: [],",
+										"        body: {",
+										"            mode: 'urlencoded',",
+										"            urlencoded: [",
+										"                {key: 'to', value: pm.collectionVariables.get('user_email')},",
+										"                {key: 'assignmentTitle', value: response.title},",
+										"                {key: 'assignmentId', value: response.id},",
+										"            ]",
+										"        }",
+										"    });",
+										"}"
+									]
+								}
+							}
+						]
+					},
+					"response": []
+				},
+				{
+					"name": "4. Process Payment → Send Payment Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 120,\n    \"description\": \"Payment for completed assignment: {{assignment_title}}\",\n    \"type\": \"ASSIGNMENT_PAYMENT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/wallets/user/{{user_id}}/spend",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "wallets", "user", "{{user_id}}", "spend"]
+						},
+						"description": "Process payment and send notification",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Send payment processed email",
+										"pm.sendRequest({",
+										"    url: 'http://localhost:8084/api/v1/notifications/payment-processed',",
+										"    method: 'POST',",
+										"    header: [],",
+										"    body: {",
+										"        mode: 'urlencoded',",
+										"        urlencoded: [",
+										"            {key: 'to', value: pm.collectionVariables.get('user_email')},",
+										"            {key: 'amount', value: '120'},",
+										"            {key: 'transactionType', value: 'spend'},",
+										"            {key: 'assignmentTitle', value: pm.collectionVariables.get('assignment_title')},",
+										"        ]",
+										"    }",
+										"});"
+									]
+								}
+							}
+						]
+					},
+					"response": []
+				}
+			],
+			"description": "Complete workflow testing with email notifications"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Generate timestamp for unique test data",
+					"pm.collectionVariables.set('timestamp', Date.now());",
+					"pm.collectionVariables.set('randomInteger', Math.floor(Math.random() * 10000));",
+					"",
+					"// Log request details",
+					"console.log(`[${new Date().toISOString()}] ${pm.info.requestName || pm.info.requestId}`);",
+					"console.log(`Method: ${pm.info.requestMethod}`);",
+					"console.log(`URL: ${pm.info.requestUrl}`);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Log response details",
+					"console.log(`[${new Date().toISOString()}] Response: ${pm.response.code} ${pm.response.reason}`);",
+					"console.log(`Response time: ${pm.response.responseTime}ms`);",
+					"",
+					"// Performance assertions",
+					"pm.test('Response time should be less than 500ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(500);",
+					"});",
+					"",
+					"pm.test('Response should have valid JSON', function () {",
+					"    try {",
+					"        const responseJson = pm.response.json();",
+					"        pm.expect(responseJson).to.be.an('object');",
+					"    } catch (e) {",
+					"        pm.expect.fail('Response is not valid JSON: ' + e.message);",
+					"    }",
+					"});",
+					"",
+					"// Email service specific assertions",
+					"if (pm.info.requestName && pm.info.requestName.includes('Email')) {",
+					"    pm.test('Email service should respond quickly', function () {",
+					"        pm.expect(pm.response.responseTime).to.be.below(1000); // Email might take longer",
+					"    });",
+					"}",
+					"",
+					"// Log performance metrics",
+					"if (pm.response.responseTime > 100) {",
+					"    console.warn(`⚠️  Slow response detected: ${pm.response.responseTime}ms`);",
+										"}",
+										"",
+										"if (pm.response.responseTime > 500) {",
+										"    console.error(`🐌 Very slow response: ${pm.response.responseTime}ms`);",
+										"}"
+									]
+								}
+							}
+						}
+					],
+					"variable": [
+						{
+							"key": "user_id",
+							"value": ""
+						},
+						{
+							"key": "user_email",
+							"value": ""
+						},
+						{
+							"key": "user_name",
+							"value": ""
+						},
+						{
+							"key": "assignment_id",
+							"value": ""
+						},
+						{
+							"key": "assignment_title",
+							"value": ""
+						},
+						{
+							"key": "timestamp",
+							"value": ""
+						},
+						{
+							"key": "randomInteger",
+							"value": ""
+						}
+					]
+				}

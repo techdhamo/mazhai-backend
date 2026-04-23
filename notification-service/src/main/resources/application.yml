@@ -1,0 +1,90 @@
+spring:
+  application:
+    name: notification-service
+  
+  threads:
+    virtual:
+      enabled: true
+  
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/mazhai_notifications
+    username: ${DB_USERNAME:mazhai_user}
+    password: ${DB_PASSWORD:mazhai_password}
+    properties:
+      ssl: false
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+  
+  # Mail Configuration
+  mail:
+    host: smtp-relay.brevo.com
+    port: 587
+    username: ${SMTP_USERNAME:<SMTP_USERNAME>}
+    password: ${SMTP_PASSWORD:<REDACTED_SMTP_PASSWORD>}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp-relay.brevo.com
+    protocol: smtp
+    test-connection: false
+
+server:
+  port: ${NOTIFICATION_SERVICE_PORT:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.mazhai.notificationservice: DEBUG
+    org.springframework.r2dbc: DEBUG
+    reactor.netty: INFO
+    org.springframework.mail: DEBUG
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:mazhai-super-secret-jwt-key-change-in-production}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# Email Templates Configuration
+email:
+  templates:
+    welcome: templates/welcome.html
+    assignment-created: templates/assignment-created.html
+    assignment-assigned: templates/assignment-assigned.html
+    assignment-completed: templates/assignment-completed.html
+    payment-processed: templates/payment-processed.html
+    role-switched: templates/role-switched.html
+
+# WebSocket Configuration
+websocket:
+  endpoint: /ws/notifications
+  allowed-origins: "http://localhost:8082,exp://*"
+
+# Virtual Thread Configuration
+virtualthreads:
+  enabled: true
+  pool-size: 1000
